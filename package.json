@@ -1,0 +1,17 @@
+{
+  "name": "Sportz",
+  "version": "0.0.0",
+  "description": "Sports Application",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  },
+  "keywords": ["nodejs", "javascript", "websockets"],
+  "author": "Daniel González Briseño",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
