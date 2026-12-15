@@ -14,7 +14,7 @@ matchRouter.get('/', async (request, response) => {
   if (!parsed.success) {
     response.status(400).json({
       error: 'Invalid query',
-      details: JSON.stringify(parsed.error),
+      details: parsed.error.issues,
     });
     return;
   }
@@ -43,7 +43,7 @@ matchRouter.post('/', async (request, response) => {
   if (!parsed.success) {
     response.status(400).json({
       error: 'Invalid payload',
-      details: JSON.stringify(parsed.error),
+      details: parsed.error.issues,
     });
     return;
   }
