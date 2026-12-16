@@ -4,7 +4,7 @@ export const MATCH_STATUS = {
   SCHEDULED: 'scheduled',
   LIVE: 'live',
   FINISHED: 'finished',
-};
+} as const;
 
 export const listMatchesQuerySchema = z.object({
   limit: z.coerce

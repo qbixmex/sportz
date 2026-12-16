@@ -1,6 +1,6 @@
 # Sports App
 
-A nodejs sports application with websockets integration where live scores can deliver to multiple clients in realtime.
+A TypeScript Node.js sports application with WebSocket integration where live scores can be delivered to multiple clients in real time.
 
 ## Getting started
 
@@ -15,6 +15,15 @@ npm install
 ```bash
 npm run dev
 ```
+
+## Type checking and build
+
+```bash
+npm run typecheck
+npm run build
+```
+
+The build outputs JavaScript to `dist/`; `npm start` runs that production build.
 
 ## Production
 

@@ -5,7 +5,7 @@ import { Pool } from 'pg';
 config({ path: ['.env.local', '.env'], quiet: true });
 
 export const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: process.env.DATABASE_URL ?? '',
 });
 
 pool.on('error', (error) => {

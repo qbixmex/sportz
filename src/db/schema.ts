@@ -31,3 +31,5 @@ export const commentary = pgTable('commentary', {
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });
+
+export type Match = typeof matches.$inferSelect;
