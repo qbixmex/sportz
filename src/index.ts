@@ -1,7 +1,8 @@
 import http from 'http';
 import express from 'express';
-import { matchRouter } from './routes/matches.routes.js';
+import matchesRouter from './routes/matches.routes.js';
 import { attachWebSocketServer } from './web-socket/server.js';
+import { securityMiddleware } from './arcject.js';
 
 const PORT = Number(process.env.PORT || 8000);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -15,7 +16,8 @@ app.get('/', (req, res) => {
   res.send('Root endpoint');
 });
 
-app.use('/matches', matchRouter);
+app.use(securityMiddleware());
+app.use('/matches', matchesRouter);
 
 const { broadcastMatchCreated } = attachWebSocketServer(server);
 
