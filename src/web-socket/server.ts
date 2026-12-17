@@ -1,6 +1,7 @@
 import { WebSocket, WebSocketServer } from "ws";
 import type { Server as HttpServer } from 'node:http';
 import type { Match } from '../types/match.js';
+import { wsArcjet } from "../arcject.js";
 
 /**
  * Sends a JSON payload to an open WebSocket.
@@ -62,7 +63,36 @@ export function attachWebSocketServer(server: HttpServer): {
   });
   const aliveSockets = new WeakSet<WebSocket>();
 
-  wss.on('connection', (socket) => {
+  wss.on('connection', async (socket, request) => {
+    if (wsArcjet) {
+      try {
+        const decision = await wsArcjet.protect(request);
+        if (decision.isDenied()) {
+          const code = decision.reason.isRateLimit()
+            ? 1013 // Try again later
+            : 1008; // Policy Violation
+          const reason = decision.reason.isRateLimit()
+            ? 'Rate limit exceeded'
+            : 'Access denied';
+          socket.close(code, reason);
+          return;
+        }
+      } catch (error) {
+        console.error('=========== ERROR ===========');
+        console.error('WS connection error');
+        if (error instanceof Error) {
+          console.error(`Name: ${error.name}`);
+          console.error(`Cause: ${error.cause}`);
+          console.error(`Message: ${error.message}`);
+        }
+        console.error('=============================');
+        socket.close(
+          1011, // General Error
+          'Server security error',
+        );
+        return;
+      }
+    }
     aliveSockets.add(socket);
     socket.on('pong', () => aliveSockets.add(socket));
     sendJson(socket, { type: 'welcome' });
